@@ -9,6 +9,7 @@
   <title>The Farmer’s Dog Việt Nam · Demo môn Brand</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/campaign-fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -29,7 +30,13 @@
     <symbol id="clipboard" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></symbol>
   </svg>
   <a class="skip-link" href="#noi-dung">Đến nội dung chính</a>
-  <div class="demo-bar">Dự án môn Brand <span aria-hidden="true">·</span> Bản trình diễn nội bộ</div>
+  <div class="campaign-banner">
+    <a href="#black-friday">
+      <span>Black Friday</span>
+      <span>Giảm 50% gói đầu</span>
+      <span>Tặng 1 túi đồ thưởng</span>
+    </a>
+  </div>
   <header class="header" id="dau-trang">
     <div class="shell header-inner">
       <a class="wordmark" href="#dau-trang" aria-label="The Farmer’s Dog Việt Nam, về đầu trang">
@@ -40,6 +47,7 @@
         <a href="#thuc-don">Thực đơn</a>
         <a href="#khac-biet">Điểm khác biệt</a>
         <a href="#danh-gia">Đánh giá</a>
+        <a href="#ve-thuong-hieu">Về thương hiệu</a>
         <a href="#hoi-dap">Hỏi đáp</a>
       </nav>
       <div class="header-actions">
@@ -50,18 +58,21 @@
     </div>
   </header>
   <main id="noi-dung">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="hero-eyebrow"><span aria-hidden="true"></span> Bữa ăn tươi cho chó</div>
-        <h1 id="hero-title">Bữa tươi, <em>thêm ngày vui.</em></h1>
-        <p>The Farmer’s Dog phát triển bữa ăn tươi cùng đội ngũ thú y. Trong bản demo Việt Nam, bạn có thể lên gói theo độ tuổi, cân nặng và thói quen của cún.</p>
-        <div class="hero-actions">
-          <button class="button primary" type="button" data-start>Khám phá gói ăn</button>
-          <a href="#thuc-don" class="text-link">Xem thực đơn</a>
+    <section class="hero-section" id="black-friday" aria-labelledby="hero-title">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Dự án môn Brand · Bản trình diễn nội bộ</p>
+          <h1 id="hero-title">Black Friday <span>cho cún.</span></h1>
+          <p class="hero-deal">Giảm 50% gói ăn đầu tiên và tặng một túi đồ thưởng.</p>
+          <div class="hero-actions">
+            <button class="button hero-offer" type="button" data-start data-offer>Nhận ưu đãi demo</button>
+            <a href="#thuc-don" class="text-link">Xem thực đơn</a>
+          </div>
         </div>
-      </div>
-      <div class="hero-visual">
-        <img src="assets/hero.webp" width="1448" height="1086" alt="Một chú Golden Retriever và một chú Corgi ngồi cạnh nhau trong vườn" fetchpriority="high">
+        <figure class="hero-visual">
+          <img src="assets/black-friday-bundle.webp" width="1440" height="960" alt="Hộp quà buộc ruy băng cam, phần ăn nấu chín và túi đồ thưởng với bao bì minh họa" fetchpriority="high">
+          <figcaption>Hình minh họa hộp quà</figcaption>
+        </figure>
       </div>
     </section>
     <div class="benefits shell" aria-label="Đặc điểm của gói ăn">
@@ -73,8 +84,8 @@
 
     <section class="editorial-section shell" id="nhu-cau" aria-labelledby="needs-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Gói ăn theo hồ sơ cún</p><h2 id="needs-title">Mỗi cún có một nhu cầu riêng</h2></div>
-        <p>The Farmer’s Dog bắt đầu với những điều bạn muốn ưu tiên trong bữa ăn của cún.</p>
+        <h2 id="needs-title">Lên gói ăn theo nhu cầu của cún</h2>
+        <p>Bạn đang quan tâm nhất đến điều gì?</p>
       </div>
       <ul class="needs-list">
         <li>Sức khỏe chó trưởng thành</li><li>Kiểm soát cân nặng</li><li>Cún kén ăn</li>

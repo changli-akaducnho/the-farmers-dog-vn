@@ -50,12 +50,14 @@ const packages = [
   { days: 14, discount: 0.95 },
   { days: 28, discount: 0.9 },
 ];
+const offerGift = "Tặng 1 túi đồ thưởng";
 const freshDelivery = () => ({ contact: "", phone: "", city: "", address: "", payment: "cod" });
 const state = {
   slide: 0,
   dog: { name: "", weight: "", age: "", activity: "" },
   recipe: recipes[0].slug,
   days: packages[0].days,
+  offer: false,
   cart: null,
   delivery: freshDelivery(),
 };
@@ -166,6 +168,12 @@ function action(label, name, variant = "secondary") {
   return '<button class="button ' + variant + '" type="button" data-order-action="' + name + '">' + label + '</button>';
 }
 
+function startDogForm(offer = false, recipe) {
+  state.offer = offer;
+  if (recipe) state.recipe = recipe;
+  showDogForm();
+}
+
 function showDogForm() {
   const { name, weight, age, activity } = state.dog;
   panel("Kể về cún của bạn", '<form data-order-form="dog"><div class="form-grid">' +
@@ -174,7 +182,8 @@ function showDogForm() {
     '<label class="field"><span id="label-age">Độ tuổi</span><select name="age" aria-labelledby="label-age" required>' + options(ageOptions, age) + '</select></label>' +
     '<label class="field"><span id="label-activity">Mức vận động</span><select name="activity" aria-labelledby="label-activity" required>' + options(activityOptions, activity) + '</select></label>' +
     '</div><p class="hint">Bạn có thể dùng hồ sơ mẫu để trình diễn nhanh.</p>' +
-    actions("Xem gói gợi ý", action("Điền hồ sơ mẫu", "sample-dog")) + '</form>', 1);
+    actions("Xem gói gợi ý", action("Điền hồ sơ mẫu", "sample-dog")) + '</form>', 1,
+    state.offer ? "Đã chọn ưu đãi Black Friday cho gói ăn demo." : "");
 }
 
 function dailyPrice(dog) {
@@ -188,17 +197,26 @@ function packagePrice(plan) {
   return Math.round(dailyPrice(state.dog) * plan.days * plan.discount / 1000) * 1000;
 }
 
+function offerDiscount(subtotal, offer) {
+  return offer ? subtotal / 2 : 0;
+}
+
 function showPlans() {
   const intro = "Chọn công thức và số ngày cho " + escape(state.dog.name) + ". Giá hiển thị là giá mô phỏng.";
-  const planChoices = packages.map((plan) => (
-    '<label class="plan-card"><input type="radio" name="days" value="' + plan.days + '"' +
-    (state.days === plan.days ? " checked" : "") + '><span>' + plan.days + ' ngày</span><strong>' +
-    money.format(packagePrice(plan)) + '</strong></label>'
-  )).join("");
+  const planChoices = packages.map((plan) => {
+    const subtotal = packagePrice(plan);
+    const price = subtotal - offerDiscount(subtotal, state.offer);
+    return '<label class="plan-card"><input type="radio" name="days" value="' + plan.days + '"' +
+      (state.days === plan.days ? " checked" : "") + '><span>' + plan.days + ' ngày</span><strong>' +
+      money.format(price) + '</strong></label>';
+  }).join("");
+  const note = state.offer
+    ? "Giá đã giảm 50% cho gói ăn. " + offerGift + "."
+    : "Giá thay đổi theo hồ sơ cún và thời lượng gói.";
   panel("Gói ăn của " + escape(state.dog.name), '<form data-order-form="plan">' +
     '<label class="field"><span id="label-recipe">Công thức</span><select name="recipe" aria-labelledby="label-recipe">' + options(recipes.map(({ slug, name }) => [slug, name]), state.recipe) +
     '</select></label><fieldset class="plan-options"><legend>Thời lượng gói</legend>' + planChoices + '</fieldset>' +
-    '<p class="hint">Giá thay đổi theo hồ sơ cún và thời lượng gói.</p>' +
+    '<p class="hint">' + note + '</p>' +
     actions("Thêm vào giỏ", action("Sửa hồ sơ", "edit-dog")) + '</form>', 2, intro);
 }
 
@@ -210,27 +228,34 @@ function updateCartCount() {
 
 function showCart() {
   if (!state.cart) {
-    panel("Giỏ hàng", '<div class="form-actions">' + action("Lên gói ăn", "edit-dog", "primary") + '</div>', 0, "Giỏ hàng đang trống.");
+    panel("Giỏ hàng", '<div class="form-actions">' + action("Lên gói ăn", "start-dog", "primary") + '</div>', 0, "Giỏ hàng đang trống.");
     return;
   }
-  const { dog, days, recipe, subtotal } = state.cart;
+  const { dog, days, recipe, subtotal, offer } = state.cart;
+  const price = subtotal - offerDiscount(subtotal, offer);
+  const note = offer ? '<p class="hint">Ưu đãi Black Friday giảm 50% giá gói. ' + offerGift + '.</p>' : '';
   panel("Giỏ hàng",
     '<div class="cart-item">' + icon("box") + '<div><strong>' + recipe + '</strong><p>Gói ' + days +
-    ' ngày cho ' + escape(dog) + '</p></div><strong>' + money.format(subtotal) + '</strong></div>' +
+    ' ngày cho ' + escape(dog) + '</p></div><strong>' + money.format(price) + '</strong></div>' + note +
     '<div class="form-actions">' + action("Bỏ gói", "remove") + action("Sửa gói", "edit-plan") +
     action("Tiếp tục đặt hàng", "checkout", "primary") + '</div>');
 }
 
-function totals(total, fee, subtotal) {
+function totals({ subtotal, offer }, fee) {
+  const discount = offerDiscount(subtotal, offer);
+  const total = subtotal - discount + (fee ?? 0);
+  const offerRows = offer
+    ? '<div><dt>Black Friday (−50%)</dt><dd>' + money.format(-discount) + '</dd></div>' +
+      '<div><dt>' + offerGift + '</dt><dd>' + money.format(0) + '</dd></div>'
+    : '';
   return '<dl class="totals" aria-live="polite"><div><dt>Tiền gói ăn</dt><dd>' + money.format(subtotal) +
-    '</dd></div><div><dt>Phí giao lạnh</dt><dd>' + (fee === null ? "Chọn thành phố" : money.format(fee)) +
+    '</dd></div>' + offerRows + '<div><dt>Phí giao lạnh</dt><dd>' + (fee === null ? "Chọn thành phố" : money.format(fee)) +
     '</dd></div><div class="grand-total"><dt>Tổng cộng</dt><dd>' + money.format(total) + '</dd></div></dl>';
 }
 
 function renderDeliveryDetails(form) {
   const city = cities[form.elements.city.value];
-  const subtotal = state.cart.subtotal;
-  form.querySelector("[data-totals]").innerHTML = totals(subtotal + (city?.fee ?? 0), city?.fee ?? null, subtotal);
+  form.querySelector("[data-totals]").innerHTML = totals(state.cart, city?.fee ?? null);
   form.querySelector("[data-payment-note]").textContent = form.elements.payment.value === "transfer"
     ? "Chuyển khoản được mô phỏng trên trang xác nhận. Bạn không cần quét mã hay chuyển tiền."
     : "COD minh họa thanh toán khi giao hàng. Bản demo không phát sinh giao dịch.";
@@ -257,12 +282,13 @@ function showConfirmation(delivery) {
   const city = cities[delivery.city];
   const code = "TFD-" + Date.now().toString(36).slice(-6).toUpperCase();
   state.cart = null;
+  state.offer = false;
   state.delivery = freshDelivery();
   updateCartCount();
   panel("Đã đặt đơn demo",
     '<p><strong>Mã đơn ' + code + '</strong></p><p>' + cart.recipe + ' · ' + cart.days +
     ' ngày cho ' + escape(cart.dog) + '</p><p>' + city.name + ' · ' + payments[delivery.payment] + '</p>' +
-    totals(cart.subtotal + city.fee, city.fee, cart.subtotal) +
+    totals(cart, city.fee) +
     '<div class="form-actions">' + action("Về trang chủ", "close", "primary") + '</div>',
     0, "Đơn mẫu đã được xác nhận trên trình duyệt. Không phát sinh thanh toán hay giao hàng.",
     '<span class="success-mark">' + icon("check") + '</span>');
@@ -277,6 +303,7 @@ function fillForm(form, values) {
 }
 
 const orderActions = {
+  "start-dog": () => startDogForm(),
   "sample-dog": () => fillForm(content.querySelector("form"), { name: "Bơ", weight: 10, age: "adult", activity: "normal" }),
   "sample-address": () => {
     const form = content.querySelector("form");
@@ -289,12 +316,14 @@ const orderActions = {
     state.dog = { ...state.cart.profile };
     state.recipe = state.cart.recipeSlug;
     state.days = state.cart.days;
+    state.offer = state.cart.offer;
     showPlans();
   },
   checkout: showCheckout,
   cart: showCart,
   remove: () => {
     state.cart = null;
+    state.offer = false;
     state.delivery = freshDelivery();
     updateCartCount();
     showCart();
@@ -317,7 +346,15 @@ const submissions = {
     const plan = packages.find(({ days }) => days === Number(data.days));
     state.recipe = recipe.slug;
     state.days = plan.days;
-    state.cart = { dog: state.dog.name, profile: { ...state.dog }, recipe: recipe.name, recipeSlug: recipe.slug, days: plan.days, subtotal: packagePrice(plan) };
+    state.cart = {
+      dog: state.dog.name,
+      profile: { ...state.dog },
+      recipe: recipe.name,
+      recipeSlug: recipe.slug,
+      days: plan.days,
+      subtotal: packagePrice(plan),
+      offer: state.offer,
+    };
     updateCartCount();
     showCart();
   },
@@ -338,8 +375,7 @@ document.addEventListener("click", (event) => {
   if (!start && !cart) return;
   returnFocus = start || cart;
   if (start) {
-    if (start.dataset.recipe) state.recipe = start.dataset.recipe;
-    showDogForm();
+    startDogForm(start.hasAttribute("data-offer"), start.dataset.recipe);
   } else {
     showCart();
   }
