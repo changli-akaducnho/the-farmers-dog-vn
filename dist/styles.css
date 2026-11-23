@@ -82,6 +82,28 @@ a { color: inherit; }
 .food-panel a span { color: var(--muted); font-size: .9rem; line-height: 1.35; }
 .food-panel .demo-food-link { font-weight: 700; }
 .food-panel .button { width: calc(100% - 18px); margin: 6px 9px 5px; min-height: 44px; }
+@media (hover: hover) {
+  .header { transition: color .18s ease; }
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #f5f3ed;
+    opacity: 0;
+    transition: opacity .18s ease;
+  }
+  .header:hover { color: #173b33; }
+  .header:hover::before { opacity: 1; }
+  .header:hover .wordmark small { color: #305e50; }
+  .header:hover .header-actions .icon-button,
+  .header:hover .menu-button { border-color: #173b3333; }
+  .header:hover .icon-button:hover { background: #173b3310; border-color: #173b335c; }
+  .header:hover .cart-button span { box-shadow: 0 0 0 2px #f5f3ed; }
+  .header:hover .nav > a:hover,
+  .header:hover .food-menu > summary:hover { color: #305e50; }
+}
 
 .hero-section { background: #173b33; color: #fff9ee; }
 .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(24px, 4.5vw, 65px); padding-block: clamp(42px, 5vw, 77px); }
