@@ -118,17 +118,32 @@ renderRecipe(0);
 
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector("#main-nav");
+const header = nav.closest(".header");
+const foodMenu = nav.querySelector(".food-menu");
+
 function toggleMenu(open) {
   nav.classList.toggle("is-open", open);
   menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.querySelector("use").setAttribute("href", open ? "#close" : "#menu");
   menuButton.setAttribute("aria-label", open ? "Đóng điều hướng" : "Mở điều hướng");
+  if (!open) foodMenu.open = false;
 }
+
 menuButton.addEventListener("click", () => toggleMenu(menuButton.getAttribute("aria-expanded") === "false"));
 nav.addEventListener("click", (event) => {
   if (event.target.closest("a")) toggleMenu(false);
 });
+document.addEventListener("click", (event) => {
+  if (dialog.open || dialog.contains(event.target)) return;
+  if (!header.contains(event.target)) toggleMenu(false);
+  else if (!foodMenu.contains(event.target)) foodMenu.open = false;
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !dialog.open && nav.classList.contains("is-open")) {
+  if (event.key !== "Escape" || dialog.open) return;
+  if (foodMenu.open) {
+    foodMenu.open = false;
+    foodMenu.querySelector("summary").focus();
+  } else if (nav.classList.contains("is-open")) {
     toggleMenu(false);
     menuButton.focus();
   }
