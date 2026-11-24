@@ -1,0 +1,4 @@
+interface:
+  display_name: "Viết có căn cứ"
+  short_description: "Viết và rà bản thảo theo bảy quy tắc bắt buộc"
+  default_prompt: "Dùng $viet-co-can-cu để rà bản thảo và sửa các câu vi phạm trước khi giao."
