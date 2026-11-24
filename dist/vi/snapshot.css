@@ -1,0 +1,7 @@
+.snapshot-video-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+.snapshot-video-wrapper video { pointer-events: auto; }
+
