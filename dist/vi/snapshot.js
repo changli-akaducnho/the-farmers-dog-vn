@@ -170,8 +170,6 @@ document.querySelectorAll("video").forEach((video) => {
   const wrapper = video.closest(".w-video-wrapper");
   let region = wrapper.parentElement;
   while (region.parentElement && region.parentElement.querySelectorAll("video").length === 1) {
-    const buttons = region.querySelectorAll('button[aria-label^="Phát video"],button[aria-label="Tạm dừng video"]');
-    if (buttons.length && !region.className.includes("w-")) break;
     region = region.parentElement;
   }
   function playPreview() {
