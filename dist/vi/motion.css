@@ -1,0 +1,32 @@
+[data-tfd-carousel] {
+  touch-action: pan-y pinch-zoom;
+}
+
+[data-tfd-accordion-moving] {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  [data-tfd-carousel] li[aria-roledescription] {
+    transition: transform .38s cubic-bezier(.22,.7,.25,1);
+  }
+
+  main :is(a.Fd_fCM, .signup-continue) {
+    transition: translate .18s ease, background-color .18s ease;
+  }
+
+  [data-tfd-carousel] button {
+    transition: scale .16s ease, background-color .16s ease;
+  }
+
+  [data-tfd-carousel] button:active { scale: .95; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  main :is(a.Fd_fCM, .signup-continue):hover {
+    translate: 0 -2px;
+  }
+}
+

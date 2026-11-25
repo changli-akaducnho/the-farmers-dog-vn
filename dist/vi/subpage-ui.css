@@ -1,7 +1,4 @@
 [role="region"][hidden] { display:none !important; }
-@media (prefers-reduced-motion:no-preference) {
-  section[aria-roledescription] li[aria-roledescription] { transition:transform .32s ease; }
-}
 
 .vi-promo {
   display:flex;

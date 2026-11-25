@@ -84,6 +84,41 @@ if (header) {
   });
 }
 
+function setAccordionPanel(panel, open) {
+  const wrapper = panel.parentElement;
+  if (!wrapper.classList.contains("GOCO0b")) {
+    panel.hidden = !open;
+    return;
+  }
+
+  const height = wrapper.getBoundingClientRect().height;
+  const opacity = getComputedStyle(wrapper).opacity;
+  wrapper.getAnimations?.().find((effect) => effect.id === "tfd-accordion")?.cancel();
+  panel.inert = !open;
+  if (open) panel.hidden = false;
+  wrapper.style.opacity = open ? "1" : "0";
+  wrapper.style.height = open ? "auto" : "0";
+  wrapper.style.pointerEvents = open ? "auto" : "none";
+
+  function finish() {
+    panel.hidden = !open;
+    delete wrapper.dataset.tfdAccordionMoving;
+  }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof wrapper.animate !== "function") {
+    finish();
+    return;
+  }
+
+  wrapper.dataset.tfdAccordionMoving = "";
+  const effect = wrapper.animate([
+    { height: height + "px", opacity },
+    { height: (open ? wrapper.getBoundingClientRect().height : 0) + "px", opacity: open ? 1 : 0 },
+  ], { duration: 280, easing: "cubic-bezier(.22,.7,.25,1)" });
+  effect.id = "tfd-accordion";
+  effect.onfinish = finish;
+}
+
 document.querySelectorAll("button[aria-expanded][aria-controls]").forEach((button) => {
   if (header?.contains(button)) return;
   const panel = document.getElementById(button.getAttribute("aria-controls"));
@@ -91,18 +126,14 @@ document.querySelectorAll("button[aria-expanded][aria-controls]").forEach((butto
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(open));
-    panel.hidden = !open;
-    if (panel.parentElement.classList.contains("GOCO0b")) {
-      panel.parentElement.style.opacity = open ? "1" : "0";
-      panel.parentElement.style.height = open ? "auto" : "0";
-      panel.parentElement.style.pointerEvents = open ? "auto" : "none";
-    }
+    setAccordionPanel(panel, open);
   });
 });
 
 function initializeCarousel(section) {
   const slides = Array.from(section.querySelectorAll("li[aria-roledescription]"));
   if (slides.length < 2) return;
+  section.dataset.tfdCarousel = "";
   const track = slides[0].parentElement;
   const controls = [...section.querySelectorAll("button[aria-label]")];
   const quoteArea = section.querySelector(".ZAIvFo");
@@ -117,6 +148,7 @@ function initializeCarousel(section) {
     return 0;
   };
   function select(index) {
+    const previous = selected;
     selected = (index + slides.length) % slides.length;
     const width = slides[selected].offsetWidth;
     if (!width) return;
@@ -137,6 +169,7 @@ function initializeCarousel(section) {
       quote.textContent = testimonialCopy[selected] ? "“" + testimonialCopy[selected] + "”" : initialQuote;
       attribution.textContent = "Chủ của " + slides[selected].querySelector("img")?.alt;
     }
+    if (selected !== previous) section.dispatchEvent(new CustomEvent("tfd:carousel-change", { bubbles: true }));
   }
   for (const button of controls) {
     button.addEventListener("click", () => {
@@ -153,6 +186,7 @@ function initializeCarousel(section) {
     event.preventDefault();
     select(selected + (event.key === "ArrowLeft" ? -1 : 1));
   });
+  section.addEventListener("tfd:carousel-step", (event) => select(selected + event.detail));
   window.addEventListener("resize", () => select(selected));
 }
 

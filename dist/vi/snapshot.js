@@ -101,6 +101,7 @@ const treats = [
 ];
 
 function carousel(section, onChange) {
+  section.dataset.tfdCarousel = "";
   const slides = Array.from(section.querySelectorAll("li[aria-roledescription]"));
   const track = slides[0].parentElement;
   const status = section.querySelector("[aria-live]");
@@ -108,6 +109,7 @@ function carousel(section, onChange) {
   let active = 0;
 
   function setSlide(index) {
+    const previous = active;
     active = (index + slides.length) % slides.length;
     const width = slides[active].offsetWidth;
     const center = (track.clientWidth - width) / 2;
@@ -126,6 +128,7 @@ function carousel(section, onChange) {
     dots.forEach((button, item) => button.setAttribute("aria-current", String(item === active)));
     status.textContent = "Trang " + (active + 1) + " trên " + slides.length;
     onChange(active, slides[active]);
+    if (active !== previous) section.dispatchEvent(new CustomEvent("tfd:carousel-change", { bubbles: true }));
   }
 
   section.querySelectorAll("button[aria-label]").forEach((button) => {
@@ -141,6 +144,7 @@ function carousel(section, onChange) {
     event.preventDefault();
     setSlide(active + (event.key === "ArrowLeft" ? -1 : 1));
   });
+  section.addEventListener("tfd:carousel-step", (event) => setSlide(active + event.detail));
   window.addEventListener("resize", () => setSlide(active));
 }
 
