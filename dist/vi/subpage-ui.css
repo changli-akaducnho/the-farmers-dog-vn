@@ -1,0 +1,51 @@
+[role="region"][hidden] { display:none !important; }
+@media (prefers-reduced-motion:no-preference) {
+  section[aria-roledescription] li[aria-roledescription] { transition:transform .32s ease; }
+}
+
+.vi-promo {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:3px 8px;
+  min-height:40px;
+  position:sticky;
+  top:0;
+  z-index:12;
+  padding:6px 14px;
+  background:#e4eee4;
+  color:#173b33;
+  text-align:center;
+  font:600 .93rem/1.35 neue-haas-grotesk-text, Arial, sans-serif;
+}
+.vi-promo a { color:inherit; font-weight:700; text-underline-offset:3px; }
+[data-vi-page="our-food"] .MbIheK {
+  top:90%;
+  height:auto;
+  opacity:1;
+  transform:translate(-50%,-50%);
+  z-index:3;
+}
+[data-vi-page="our-food"] .y64Tqd {
+  top:15%;
+  left:5%;
+  max-width:min(33vw,420px);
+  opacity:1;
+  transform:none;
+  z-index:3;
+}
+[data-vi-page="our-food"] ._fX4aH { opacity:1; visibility:visible; }
+[data-vi-page="our-food"] .i46N00 { opacity:1; }
+[data-vi-page="our-difference"] :is(.waUMCY,.QVz74g,.lCbRxh,.IaHdv4,.F90nD6) { opacity:1; }
+@media(max-width:760px) {
+  .vi-promo { font-size:.82rem; }
+  [data-vi-page="our-food"] .y64Tqd { top:9%; left:5%; max-width:90%; }
+  [data-vi-page="our-food"] .MbIheK { top:82%; }
+}
+
+
+.vi-kibble-dog { width:min(155px,36vw); height:auto; object-fit:contain; margin-bottom:18px; }
+.vi-kibble-piece { width:min(215px,45vw); height:auto; object-fit:contain; margin-top:8px; }
+[data-vi-page="our-difference"] .IbEWqZ > .G6x47d { display:none; }
+[data-vi-page="our-food"] .MbIheK .atPdGn { opacity:1; visibility:visible; transform:none; }
