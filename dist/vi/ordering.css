@@ -1,0 +1,52 @@
+.signup-cart { justify-self:end; color:inherit; background:none; border:0; padding:10px 3px 10px 8px; font:600 .94rem/1.2 neue-haas-grotesk-text,Arial,sans-serif; cursor:pointer; }
+.signup-cart:hover { text-decoration:underline; }
+.signup-cart span { margin-inline-start:3px; border-radius:999px; padding:2px 7px; background:#e4eee4; }
+.signup-copy .signup-market-note { color:#53675e; font-size:.9rem; line-height:1.55; max-width:44ch; margin:15px auto 0; }
+.signup-order-frame { width:min(760px,calc(100% - 32px)); margin:clamp(22px,5vw,75px) auto; }
+.signup-order-frame[hidden], .signup-cart [hidden] { display:none !important; }
+.signup-page[data-order-active] :is(.signup-hero,.signup-benefits) { display:none; }
+
+.signup-order-frame .order-panel { border:1px solid #d5ded5; background:#f8f6ef; color:#173b33; border-radius:20px; padding:clamp(19px,5.3vw,48px); }
+.signup-order-frame h2 { font:800 clamp(1.86rem,4vw,3rem)/1.05 neue-haas-grotesk-display,Arial,sans-serif; letter-spacing:-.025em; margin:8px 0 0; color:inherit; }
+.signup-order-frame #dialog-title:focus { outline:none; }
+.signup-order-frame header { margin-bottom:24px; }
+.signup-order-frame header p:not(.eyebrow) { margin:10px 0 0; color:#496359; }
+.signup-order-frame .eyebrow { margin:0; font-size:.85rem; font-weight:700; }
+.signup-order-frame .progress { display:flex; list-style:none; gap:7px; margin:0 0 18px; padding:0; }
+.signup-order-frame .progress li { flex:1; height:4px; background:#d9ded4; border-radius:4px; }
+.signup-order-frame .progress li.done { background:#317452; }
+.signup-order-frame .visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.signup-order-frame .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.signup-order-frame .field { min-width:0; display:grid; gap:6px; font-size:.94rem; font-weight:700; }
+.signup-order-frame .field.full { grid-column:1/-1; }
+.signup-order-frame .field :is(input,select) { width:100%; min-height:48px; color:#173b33; background:#fff; border:1px solid #a8b6aa; border-radius:9px; font:400 1rem neue-haas-grotesk-text,Arial,sans-serif; padding:9px 11px; }
+.signup-order-frame :is(button,input,select):focus-visible, .signup-cart:focus-visible { outline:2px solid #a9432d; outline-offset:3px; }
+.signup-order-frame .hint { color:#496359; margin:14px 0 0; font-size:.93rem; line-height:1.45; }
+.signup-order-frame .form-actions { display:flex; flex-wrap:wrap; gap:9px; justify-content:flex-end; margin-top:22px; }
+.signup-order-frame .button { appearance:none; min-height:46px; border:1px solid #42715f; border-radius:40px; padding:8px 15px; background:transparent; color:#173b33; font:700 .94rem/1.2 neue-haas-grotesk-text,Arial,sans-serif; cursor:pointer; }
+.signup-order-frame .button:hover { background:#e5eee5; }
+.signup-order-frame .button.primary { background:#173b33; color:#fff; }
+.signup-order-frame .button.primary:hover { background:#275845; }
+.signup-order-frame .plan-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:16px 0 0; padding:0; border:0; }
+.signup-order-frame .plan-options legend { font-weight:700; padding:0 0 7px; }
+.signup-order-frame .plan-card { display:grid; align-content:center; align-items:center; gap:3px; min-width:0; min-height:89px; padding:9px 7px; text-align:center; border:1px solid #a8b6aa; border-radius:9px; cursor:pointer; position:relative; }
+.signup-order-frame .plan-card:has(input:checked) { border-color:#367354; box-shadow:inset 0 0 0 1px #367354; background:#e5eee2; }
+.signup-order-frame .plan-card:has(input:focus-visible) { outline:2px solid #a9432d; outline-offset:3px; }
+.signup-order-frame .plan-card input { opacity:0; position:absolute; inset-inline-start:5px; }
+.signup-order-frame .plan-card small { color:#496359; font-size:.77rem; line-height:1.25; }
+.signup-order-frame .cart-item { display:flex; align-items:center; gap:12px; background:#edf0e6; padding:14px; border-radius:10px; }
+.signup-order-frame .cart-item p { margin:3px 0 0; color:#496359; }
+.signup-order-frame .cart-item > strong { margin-left:auto; white-space:nowrap; }
+.signup-order-frame .icon { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.signup-order-frame .success-mark { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:#e2eee4; margin-bottom:10px; }
+.signup-order-frame .totals { display:grid; gap:5px; border-radius:10px; padding:13px; background:#edf0e6; margin:16px 0 0; }
+.signup-order-frame .totals div { display:flex; justify-content:space-between; gap:10px; }
+.signup-order-frame .totals dd { margin:0; text-align:right; white-space:nowrap; }
+.signup-order-frame .grand-total { padding-top:7px; border-top:1px solid #c2cec1; font-weight:800; }
+
+@media(max-width:510px) {
+  .signup-order-frame .form-grid { grid-template-columns:minmax(0,1fr); }
+  .signup-order-frame .plan-card { font-size:.89rem; }
+  .signup-order-frame .form-actions { justify-content:start; }
+}
+

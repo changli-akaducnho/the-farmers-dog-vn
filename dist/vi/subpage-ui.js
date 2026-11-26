@@ -199,12 +199,6 @@ document.querySelectorAll("svg.oD66RM:not([viewBox])").forEach((outline) => {
   outline.setAttribute("preserveAspectRatio", "none");
 });
 
-const continueLink = document.getElementById("continue-official");
-if (continueLink && window.location.search) {
-  const official = new URL(continueLink.href);
-  official.search = window.location.search;
-  continueLink.href = official.href;
-}
 const email = document.querySelector('input[type="email"]');
 email?.closest("label")?.querySelector("button")?.addEventListener("click", () => {
   if (!email.value || !email.checkValidity()) {

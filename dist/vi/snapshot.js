@@ -166,7 +166,7 @@ carousel(treatsSection, (index, slide) => {
   treatsCaption.querySelector("p").replaceChildren(flavor, document.createElement("br"), category);
   treatsLink.href = url;
   productLink.href = url;
-  productLink.setAttribute("aria-label", "Xem " + flavor.toLowerCase());
+  productLink.setAttribute("aria-label", "Xem " + flavor.toLowerCase() + " trên trang Mỹ");
   slide.append(productLink);
 });
 

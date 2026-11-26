@@ -1,17 +1,19 @@
 # The Farmer’s Dog Việt Nam
 
-Bản trình diễn nội bộ cho môn Brand. Website tĩnh chạy bằng HTML, CSS và JavaScript, có thể mở trực tiếp `dist/index.html` trên máy. Ảnh và font đều có sẵn trong thư mục `dist/assets`.
+Bản trình diễn nội bộ cho môn Brand. Mở `dist/vi/index.html` để chạy bản Việt hóa gồm 10 trang bằng HTML, CSS và JavaScript. Bản trình diễn đầu tiên nằm tại `dist/index.html` và dùng chung luồng đặt hàng.
 
 ## Trình diễn luồng đặt hàng
 
-1. Bấm **Nhận ưu đãi demo** để thử mức giảm 50% giá gói và quà tặng. Nút **Lên gói ăn** mở luồng giá thường. Chọn **Điền hồ sơ mẫu** để tiếp tục.
-2. Xem gói gợi ý, đổi món hoặc chọn thời lượng 7, 14 hay 28 ngày rồi thêm vào giỏ.
-3. Tiếp tục đặt hàng và bấm **Điền địa chỉ mẫu**. Có thể đổi thành phố để kiểm tra phí giao lạnh hoặc thử phương thức thanh toán còn lại.
-4. Bấm **Xác nhận đơn demo** để xem mã đơn và tổng tiền. Dữ liệu biểu mẫu chỉ được giữ trong bộ nhớ của trang, không gửi qua mạng.
+1. Bấm **Thử ưu đãi demo** để dùng giảm 50% giá gói và quà tặng. Bấm một mục nhu cầu của cún để lên gói thường với ưu tiên tương ứng. Ở màn hình mở đầu, bấm **Tiếp tục** rồi chọn **Điền hồ sơ mẫu**.
+2. Chọn công thức Fresh minh họa và thời lượng 7, 14 hoặc 28 ngày. Giỏ hàng được nhớ trong tab khi trình duyệt cho phép lưu phiên.
+3. Bấm **Tiếp tục đặt hàng → Điền địa chỉ mẫu**. Chọn Hà Nội hoặc TP. Hồ Chí Minh để xem phí giao lạnh và chọn COD hoặc chuyển khoản mô phỏng.
+4. Bấm **Xác nhận đơn demo** để xem mã đơn và tổng tiền. Thông tin người nhận chỉ được giữ trong bộ nhớ của bước đặt đơn, không gửi qua mạng.
+
+Các trang Instant Fresh® và Đồ thưởng giới thiệu dòng sản phẩm của hãng tại Mỹ. Luồng đặt gói Việt Nam minh họa Fresh bằng giá và phí giao mẫu.
 
 ## Thêm ảnh sản phẩm
 
-Chép ảnh mới vào `dist/assets/`. Mở `dist/app.js`, tìm công thức tương ứng trong danh sách `recipes` rồi điền tên đường dẫn, ví dụ `image: "assets/ga-bi-do.webp"`. Giữ chuỗi trống để hiện khung giữ chỗ. Hiệu ứng chuyển công thức tự áp dụng cho cả ảnh và nội dung.
+Chép ảnh mới vào `dist/assets/`. Mở `dist/vi/ordering.js`, tìm công thức tương ứng trong danh sách `recipes` rồi điền tên đường dẫn, ví dụ `image: "assets/ga-bi-do.webp"`. Giữ chuỗi trống để hiện khung giữ chỗ. Hiệu ứng chuyển công thức tự áp dụng cho cả ảnh và nội dung.
 
 Ảnh hai chú chó của bản đầu được tạo bằng ImageGen. Prompt đã dùng:
 

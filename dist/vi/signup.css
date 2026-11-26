@@ -10,7 +10,7 @@
 .signup-copy { position:relative; text-align:center; color:inherit; }
 .signup-copy h1 { margin:0; color:inherit; font:900 clamp(2.5rem,4.6vw,4.4rem)/.99 neue-haas-grotesk-display,Arial,sans-serif; letter-spacing:-.043em; }
 .signup-copy p { margin:17px 0 24px; font-size:clamp(1.08rem,2vw,1.34rem); line-height:1.42; }
-.signup-continue { display:grid; place-items:center; width:min(330px,100%); min-height:62px; margin:auto; padding:10px 20px; border:1.4px solid #286453; border-radius:100px; color:inherit; text-decoration:none; font-weight:700; transition:background-color .18s; }
+.signup-continue { display:grid; place-items:center; width:min(330px,100%); min-height:62px; margin:auto; padding:10px 20px; border:1.4px solid #286453; border-radius:100px; color:inherit; text-decoration:none; font:700 1rem neue-haas-grotesk-text,Arial,sans-serif; background:#fff; cursor:pointer; transition:background-color .18s; }
 .signup-continue:hover { background:#e9f0e7; }
 .signup-copy small { display:block; margin-top:11px; color:#5a6c61; font-weight:700; }
 .signup-benefits { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(1050px,calc(100% - 48px)); border-top:1px solid #cbd5ca; margin:0 auto; padding:32px 0 56px; gap:12px; text-align:center; }
