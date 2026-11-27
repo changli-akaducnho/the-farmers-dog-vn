@@ -4,7 +4,7 @@ Bản trình diễn nội bộ cho môn Brand. Mở `dist/vi/index.html` để c
 
 ## Trình diễn luồng đặt hàng
 
-1. Bấm **Thử ưu đãi demo** để dùng giảm 50% giá gói và quà tặng. Bấm một mục nhu cầu của cún để lên gói thường với ưu tiên tương ứng. Ở màn hình mở đầu, bấm **Tiếp tục** rồi chọn **Điền hồ sơ mẫu**.
+1. Bấm **Lên gói ăn cho cún** hoặc chọn một mục nhu cầu của cún để lên gói thường. Liên kết **Thử kịch bản ưu đãi 50% trong bản demo** ở cuối trang chủ mở luồng giảm giá và quà tặng. Ở màn hình mở đầu, bấm **Tiếp tục** rồi chọn **Điền hồ sơ mẫu**.
 2. Chọn công thức Fresh minh họa và thời lượng 7, 14 hoặc 28 ngày. Giỏ hàng được nhớ trong tab khi trình duyệt cho phép lưu phiên.
 3. Bấm **Tiếp tục đặt hàng → Điền địa chỉ mẫu**. Chọn Hà Nội hoặc TP. Hồ Chí Minh để xem phí giao lạnh và chọn COD hoặc chuyển khoản mô phỏng.
 4. Bấm **Xác nhận đơn demo** để xem mã đơn và tổng tiền. Thông tin người nhận chỉ được giữ trong bộ nhớ của bước đặt đơn, không gửi qua mạng.

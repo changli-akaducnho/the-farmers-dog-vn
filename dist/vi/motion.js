@@ -1,5 +1,6 @@
 (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const isLanding = document.body.hasAttribute("data-vn-landing");
   const effects = new WeakMap();
 
   function enter(element, distance, duration, delay = 0) {
@@ -17,7 +18,7 @@
     const effect = element.animate([start, finish], {
       duration,
       delay,
-      easing: "cubic-bezier(.22,.7,.25,1)",
+      easing: isLanding ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.22,.7,.25,1)",
       fill: "backwards",
     });
     effect.id = "tfd-entrance";
@@ -29,7 +30,7 @@
   const hero = title?.closest("section") || main;
   const lead = hero.querySelector(".hero-deal,.signup-copy p,.waUMCY + p") ||
     (title?.nextElementSibling?.matches("p,h2") ? title.nextElementSibling : null);
-  const action = hero.querySelector(".KIzqOq,.signup-continue,.atPdGn a");
+  const action = hero.querySelector(".vn-cta,.KIzqOq,.signup-continue,.atPdGn a");
   const heroImage = Array.from(hero.querySelectorAll("picture img, .signup-photo")).find((image) => {
     const box = image.getBoundingClientRect();
     return box.width > 290 && box.height > 210 && box.bottom > 0 && box.top < innerHeight;
@@ -45,12 +46,12 @@
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         appear.unobserve(entry.target);
-        enter(entry.target, 15, 470);
+        enter(entry.target, isLanding ? 32 : 15, isLanding ? 700 : 470);
       }
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
     for (const element of main.querySelectorAll("section h2, section h3, section figure")) {
-      if (animatedOnLoad.has(element) || element.closest("button,[hidden],[aria-hidden=true],[role=dialog],[aria-roledescription]")) continue;
+      if (animatedOnLoad.has(element) || element.closest("[data-tagline],button,[hidden],[aria-hidden=true],[role=dialog],[aria-roledescription]")) continue;
       if (element.getBoundingClientRect().top >= innerHeight * 0.85) appear.observe(element);
     }
   }
