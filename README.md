@@ -1,6 +1,6 @@
 # The Farmer’s Dog Việt Nam
 
-Bản trình diễn nội bộ cho môn Brand. Mở `dist/vi/index.html` để chạy bản Việt hóa gồm 10 trang bằng HTML, CSS và JavaScript. Bản trình diễn đầu tiên nằm tại `dist/index.html` và dùng chung luồng đặt hàng.
+Bản trình diễn nội bộ cho môn Brand. Mở `dist/vi/index.html` để chạy bản Việt hóa gồm 12 trang bằng HTML, CSS và JavaScript. Bản trình diễn đầu tiên nằm tại `dist/index.html` và dùng chung luồng đặt hàng.
 
 ## Trình diễn luồng đặt hàng
 
@@ -8,6 +8,7 @@ Bản trình diễn nội bộ cho môn Brand. Mở `dist/vi/index.html` để c
 2. Chọn công thức Fresh minh họa và thời lượng 7, 14 hoặc 28 ngày. Giỏ hàng được nhớ trong tab khi trình duyệt cho phép lưu phiên.
 3. Bấm **Tiếp tục đặt hàng → Điền địa chỉ mẫu**. Chọn Hà Nội hoặc TP. Hồ Chí Minh để xem phí giao lạnh và chọn COD hoặc chuyển khoản mô phỏng.
 4. Bấm **Xác nhận đơn demo** để xem mã đơn và tổng tiền. Thông tin người nhận chỉ được giữ trong bộ nhớ của bước đặt đơn, không gửi qua mạng.
+5. Bấm **Xem đơn mẫu** hoặc mở **Tài khoản demo** để xem lại tóm tắt trong tab. Mục **Dữ liệu trong tab** cho phép xóa giỏ hàng và tóm tắt trước lượt trình chiếu tiếp theo.
 
 Các trang Instant Fresh® và Đồ thưởng giới thiệu dòng sản phẩm của hãng tại Mỹ. Luồng đặt gói Việt Nam minh họa Fresh bằng giá và phí giao mẫu.
 

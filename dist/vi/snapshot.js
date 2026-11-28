@@ -162,11 +162,13 @@ const treatsLink = treatsCaption.querySelector("a");
 const productLink = treatsSection.querySelector(".Ouq1HF");
 carousel(treatsSection, (index, slide) => {
   const [flavor, category, slug] = treats[index];
-  const url = "https://www.thefarmersdog.com/shop/treats/" + slug;
+  const url = "treats/index.html#chi-tiet-" + slug;
+  const label = "Xem chi tiết " + flavor.toLowerCase();
   treatsCaption.querySelector("p").replaceChildren(flavor, document.createElement("br"), category);
-  treatsLink.href = url;
-  productLink.href = url;
-  productLink.setAttribute("aria-label", "Xem " + flavor.toLowerCase() + " trên trang Mỹ");
+  for (const link of [treatsLink, productLink]) {
+    link.href = url;
+    link.setAttribute("aria-label", label);
+  }
   slide.append(productLink);
 });
 
@@ -191,19 +193,3 @@ document.querySelectorAll("video").forEach((video) => {
     }
   });
 });
-
-const email = document.querySelector('input[type="email"]');
-email?.closest("label")?.querySelector("button")?.addEventListener("click", () => {
-  if (!email.value || !email.checkValidity()) {
-    email.reportValidity();
-    email.focus();
-    return;
-  }
-  const status = document.getElementById(email.getAttribute("aria-describedby"));
-  status.classList.remove("Oi_OFx");
-  const link = document.createElement("a");
-  link.href = "https://www.thefarmersdog.com/";
-  link.textContent = "Đăng ký nhận tin trên trang chính thức";
-  status.replaceChildren(link);
-});
-

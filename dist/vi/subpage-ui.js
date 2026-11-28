@@ -198,20 +198,3 @@ document.querySelectorAll("svg.oD66RM:not([viewBox])").forEach((outline) => {
   outline.setAttribute("viewBox", [bounds.x, bounds.y, bounds.width, bounds.height].join(" "));
   outline.setAttribute("preserveAspectRatio", "none");
 });
-
-const email = document.querySelector('input[type="email"]');
-email?.closest("label")?.querySelector("button")?.addEventListener("click", () => {
-  if (!email.value || !email.checkValidity()) {
-    email.reportValidity();
-    email.focus();
-    return;
-  }
-  const status = document.getElementById(email.getAttribute("aria-describedby"));
-  if (!status) return;
-  status.classList.remove("Oi_OFx");
-  const link = document.createElement("a");
-  link.href = "https://www.thefarmersdog.com/";
-  link.textContent = "Đăng ký nhận tin trên trang chính thức";
-  status.replaceChildren(link);
-});
-

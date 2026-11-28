@@ -35,6 +35,7 @@ const goals = {
   multi_pet: "Nhà có nhiều cún",
 };
 const cartKey = "tfd-vn-demo-cart";
+const receiptKey = "tfd-vn-demo-receipt";
 const query = new URLSearchParams(window.location.search);
 const requestedGoal = Object.hasOwn(goals, query.get("ns")) ? query.get("ns") : "";
 const hasOffer = query.get("campaign") === "black-friday";
@@ -84,9 +85,11 @@ window.tfdOrdering = { recipes, escape, icon };
 
 const dialog = document.querySelector("#order-dialog");
 const content = document.querySelector("#order-content");
+const money = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
+const account = document.querySelector("[data-demo-account]");
+if (account) initializeDemoAccount(account);
 if (!content) return;
 const inline = content.closest(".signup-order-frame");
-const money = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
 let returnFocus;
 
 function options(items, selected, disablePlaceholder = true) {
@@ -201,6 +204,56 @@ function offerDiscount(subtotal, offer) {
   return offer ? subtotal / 2 : 0;
 }
 
+function orderTotal({ subtotal, offer }, fee) {
+  return subtotal - offerDiscount(subtotal, offer) + (fee ?? 0);
+}
+
+function initializeDemoAccount(account) {
+  const empty = account.querySelector("[data-empty-order]");
+  const details = account.querySelector("[data-receipt]");
+  const status = account.querySelector("[data-account-status]");
+  const clear = account.querySelector("[data-clear-demo-session]");
+  function render() {
+    let receipt = null;
+    try {
+      receipt = JSON.parse(sessionStorage.getItem(receiptKey));
+      clear.disabled = !receipt && !sessionStorage.getItem(cartKey);
+    } catch {
+      clear.disabled = true;
+    }
+    const recipe = recipes.find(({ slug }) => slug === receipt?.recipeSlug);
+    const validReceipt = recipe && Object.hasOwn(cities, receipt.city) &&
+      Object.hasOwn(payments, receipt.payment) && packages.some(({ days }) => days === receipt.days) &&
+      typeof receipt.code === "string" && /^TFD-[0-9A-Z]+$/.test(receipt.code) &&
+      Number.isSafeInteger(receipt.total) && receipt.total > 0;
+    details.hidden = !validReceipt;
+    empty.hidden = Boolean(validReceipt);
+    if (!validReceipt) return;
+    const fields = {
+      code: receipt.code,
+      plan: recipe.name + " · " + receipt.days + " ngày",
+      city: cities[receipt.city].name,
+      payment: payments[receipt.payment],
+      total: money.format(receipt.total),
+    };
+    for (const field of details.querySelectorAll("[data-order-field]")) {
+      field.textContent = fields[field.dataset.orderField];
+    }
+  }
+  clear.addEventListener("click", () => {
+    try {
+      sessionStorage.removeItem(cartKey);
+      sessionStorage.removeItem(receiptKey);
+      status.textContent = "Đã xóa giỏ hàng và tóm tắt đơn mẫu trong tab.";
+    } catch {
+      status.textContent = "Trình duyệt đang chặn quyền truy cập vào dữ liệu trong tab.";
+    }
+    render();
+  });
+  render();
+  window.addEventListener("pageshow", render);
+}
+
 function showPlans() {
   const intro = "Chọn công thức và số ngày cho " + escape(state.dog.name) + ". Giá hiển thị là giá mô phỏng.";
   const planChoices = packages.map((plan) => {
@@ -252,7 +305,7 @@ function showCart() {
 
 function totals({ subtotal, offer }, fee) {
   const discount = offerDiscount(subtotal, offer);
-  const total = subtotal - discount + (fee ?? 0);
+  const total = orderTotal({ subtotal, offer }, fee);
   const offerRows = offer
     ? '<div><dt>Black Friday (−50%)</dt><dd>' + money.format(-discount) + '</dd></div>' +
       '<div><dt>' + offerGift + '</dt><dd>' + money.format(0) + '</dd></div>'
@@ -290,6 +343,14 @@ function showConfirmation(delivery) {
   const cart = state.cart;
   const city = cities[delivery.city];
   const code = "TFD-" + Date.now().toString(36).slice(-6).toUpperCase();
+  try {
+    sessionStorage.setItem(receiptKey, JSON.stringify({
+      code, recipeSlug: cart.recipeSlug, days: cart.days, city: delivery.city,
+      payment: delivery.payment, total: orderTotal(cart, city.fee),
+    }));
+  } catch {
+    // Confirmation remains available if the browser blocks tab storage.
+  }
   state.cart = null;
   state.offer = false;
   state.delivery = freshDelivery();
@@ -298,7 +359,9 @@ function showConfirmation(delivery) {
     '<p><strong>Mã đơn ' + code + '</strong></p><p>' + cart.recipe + ' · ' + cart.days +
     ' ngày cho ' + escape(cart.dog) + '</p><p>' + city.name + ' · ' + payments[delivery.payment] + '</p>' +
     totals(cart, city.fee) +
-    '<div class="form-actions">' + action("Về trang chủ", "close", "primary") + '</div>',
+    '<div class="form-actions">' + action("Về trang chủ", "close", "primary") +
+    '<a class="button secondary" href="' + (inline ? "../" : "vi/") +
+    'tai-khoan/index.html#don-hang">Xem đơn mẫu</a></div>',
     0, "Đơn mẫu đã được xác nhận trên trình duyệt. Không phát sinh thanh toán hay giao hàng.",
     '<span class="success-mark">' + icon("check") + '</span>');
 }
