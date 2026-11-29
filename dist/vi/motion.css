@@ -7,18 +7,30 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(.22,1,.36,1);
+  }
+
   html { scroll-behavior: smooth; }
+
+  :where(main, header, footer) a {
+    transition: color 250ms cubic-bezier(.22,1,.36,1), text-decoration-color 250ms cubic-bezier(.22,1,.36,1);
+  }
 
   [data-tfd-carousel] li[aria-roledescription] {
     transition: transform .38s cubic-bezier(.22,.7,.25,1);
   }
 
   main :is(a.Fd_fCM, .signup-continue) {
-    transition: translate .18s ease, background-color .18s ease;
+    transition: translate .3s cubic-bezier(.22,1,.36,1), background-color .25s cubic-bezier(.22,1,.36,1);
   }
 
   [data-tfd-carousel] button {
-    transition: scale .16s ease, background-color .16s ease;
+    transition: scale .25s cubic-bezier(.22,1,.36,1), background-color .25s cubic-bezier(.22,1,.36,1);
   }
 
   [data-tfd-carousel] button:active { scale: .95; }

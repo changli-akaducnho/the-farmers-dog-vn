@@ -102,33 +102,46 @@ const treats = [
 
 function carousel(section, onChange) {
   section.dataset.tfdCarousel = "";
+  section.dataset.homeCarousel = "";
   const slides = Array.from(section.querySelectorAll("li[aria-roledescription]"));
   const track = slides[0].parentElement;
   const status = section.querySelector("[aria-live]");
   const dots = Array.from(section.querySelectorAll(".ZWve6_"));
-  let active = 0;
+  const slots = [];
+  let active = -1;
+
+  for (const slide of slides) {
+    for (const name of ["scale", "opacity", "distance"]) {
+      slide.firstElementChild.style.removeProperty("--tfd-carousel-slide-" + name);
+    }
+    slide.querySelector(".WfZENg")?.removeAttribute("role");
+  }
 
   function setSlide(index) {
     const previous = active;
     active = (index + slides.length) % slides.length;
-    const width = slides[active].offsetWidth;
+    const width = slides[0].offsetWidth;
     const center = (track.clientWidth - width) / 2;
+    const offsets = slides.map((slide) => slide.offsetLeft - slides[0].offsetLeft);
+    const step = offsets[1] || width;
+    const halfway = Math.floor(slides.length / 2);
     track.style.transform = "translate3d(" + center + "px, 0, 0)";
     slides.forEach((slide, item) => {
-      let position = item - active;
-      if (position > slides.length / 2) position -= slides.length;
-      if (position < -slides.length / 2) position += slides.length;
-      const offset = (position - item) * width;
+      const position = (item - active + slides.length + halfway) % slides.length - halfway;
+      const offset = position * step - offsets[item];
+      slide.toggleAttribute("data-carousel-wrap", previous === -1 || previous === active ||
+        (slots[item] !== undefined && Math.abs(position - slots[item]) > halfway));
       slide.style.transform = "translate3d(" + offset + "px, 0, 0)";
-      slide.style.setProperty("--tfd-carousel-slide-distance", Math.abs(position));
-      slide.style.setProperty("--tfd-carousel-slide-scale", position === 0 ? "1" : "");
-      slide.style.setProperty("--tfd-carousel-slide-opacity", position === 0 ? "1" : "");
+      slide.dataset.carouselSlot = String(position);
+      slide.setAttribute("aria-hidden", String(position !== 0));
       slide.querySelector(".ByEFBG")?.classList.toggle("v8JNpq", item === active);
+      slots[item] = position;
     });
+    if (active === previous) return;
     dots.forEach((button, item) => button.setAttribute("aria-current", String(item === active)));
     status.textContent = "Trang " + (active + 1) + " trên " + slides.length;
     onChange(active, slides[active]);
-    if (active !== previous) section.dispatchEvent(new CustomEvent("tfd:carousel-change", { bubbles: true }));
+    if (previous !== -1) section.dispatchEvent(new CustomEvent("tfd:carousel-change", { bubbles: true }));
   }
 
   section.querySelectorAll("button[aria-label]").forEach((button) => {
@@ -145,7 +158,13 @@ function carousel(section, onChange) {
     setSlide(active + (event.key === "ArrowLeft" ? -1 : 1));
   });
   section.addEventListener("tfd:carousel-step", (event) => setSlide(active + event.detail));
+  track.addEventListener("click", (event) => {
+    if (event.target.closest("a, button")) return;
+    const index = slides.indexOf(event.target.closest("li[aria-roledescription]"));
+    if (index !== -1 && Math.abs(slots[index]) === 1) setSlide(index);
+  });
   window.addEventListener("resize", () => setSlide(active));
+  setSlide(0);
 }
 
 const reviewSection = document.querySelector(".udSiRy");
@@ -169,27 +188,5 @@ carousel(treatsSection, (index, slide) => {
     link.href = url;
     link.setAttribute("aria-label", label);
   }
-  slide.append(productLink);
-});
-
-document.querySelectorAll("video").forEach((video) => {
-  const wrapper = video.closest(".w-video-wrapper");
-  let region = wrapper.parentElement;
-  while (region.parentElement && region.parentElement.querySelectorAll("video").length === 1) {
-    region = region.parentElement;
-  }
-  function playPreview() {
-    wrapper.classList.add("snapshot-video-wrapper");
-    video.controls = true;
-    video.muted = false;
-    video.play().catch(() => {});
-  }
-  region.querySelectorAll("button").forEach((button) => {
-    const label = button.getAttribute("aria-label") || "";
-    if (label.startsWith("Phát video") || label === "Bấm để bật âm thanh") {
-      button.addEventListener("click", playPreview);
-    } else if (label === "Tạm dừng video") {
-      button.addEventListener("click", () => video.paused ? playPreview() : video.pause());
-    }
-  });
+  slide.querySelector(".EPfekZ").append(productLink);
 });

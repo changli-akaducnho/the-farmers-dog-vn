@@ -374,6 +374,104 @@
   .vn-hero .heading-1 { background: none; color: CanvasText; }
 }
 
+[data-bowl-toggle] { z-index: 1; }
+[data-bowl-paused] svg, [data-video-pinned] svg { opacity: 0; }
+
+[data-bowl-paused]::before,
+[data-video-pinned]::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+[data-bowl-paused]::before {
+  border-block: 7px solid transparent;
+  border-inline-start: 10px solid currentColor;
+}
+
+[data-video-pinned]::before {
+  width: 13px;
+  height: 14px;
+  border-inline: 4px solid currentColor;
+}
+
+[data-fader-item][aria-hidden="true"] { opacity: 0; }
+[data-fader-item][data-bowl-current] { opacity: 1; }
+
+[data-testid="real-food-cards"] [data-testid="video-fader"] video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+
+[data-home-video-playing] [data-testid="video-fader"] video { opacity: 1; }
+
+[data-testid="real-food-cards"] h3 { pointer-events: none; }
+
+[data-testid="real-food-cards"] .ZJbBFL button {
+  inset: 12px 12px auto auto;
+  z-index: 3;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+[data-vn-landing] [data-home-carousel] [data-carousel-slot] {
+  position: relative;
+  pointer-events: none;
+}
+
+[data-vn-landing] [data-home-carousel] [data-carousel-slot] > :is(.xm9spr, .bW3_8B) {
+  opacity: 0;
+  transform: scale(.82);
+}
+
+[data-vn-landing] [data-home-carousel] :is([data-carousel-slot="-1"], [data-carousel-slot="1"]) {
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+[data-vn-landing] [data-home-carousel] :is([data-carousel-slot="-1"], [data-carousel-slot="1"]) > :is(.xm9spr, .bW3_8B) {
+  opacity: .58;
+  transform: scale(.86);
+}
+
+[data-vn-landing] [data-home-carousel] [data-carousel-slot="0"] { pointer-events: auto; z-index: 2; }
+[data-vn-landing] [data-home-carousel] [data-carousel-slot="0"] > :is(.xm9spr, .bW3_8B) {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#treats-carousel-heading {
+  width: min(56rem, calc(100% - 32px));
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-vn-landing] [data-fader-item],
+  [data-vn-landing] [data-testid="video-fader"] video { transition: opacity 440ms var(--vn-ease); }
+
+  [data-vn-landing] [data-home-carousel] [data-carousel-slot] { transition: transform 560ms var(--vn-ease); }
+  [data-vn-landing] [data-home-carousel] [data-carousel-slot] > :is(.xm9spr, .bW3_8B) {
+    transition: transform 560ms var(--vn-ease), opacity 440ms var(--vn-ease);
+  }
+
+  [data-vn-landing] [data-home-carousel] [data-carousel-wrap],
+  [data-vn-landing] [data-home-carousel] [data-carousel-wrap] > :is(.xm9spr, .bW3_8B) { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  [data-vn-landing] main a img { transition: scale 500ms var(--vn-ease); }
+  [data-vn-landing] main a:is(:hover, :focus-visible) img { scale: 1.035; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-vn-landing] .RIQwR0::before,
   [data-vn-landing] .RIQwR0 button[aria-controls]::before,
@@ -383,4 +481,5 @@
   .has-word-reveal .vn-word { transition: none; }
   [data-vn-landing] .egi_kQ._W2ttf [data-vn-menu-link] { animation: none; }
   .has-word-reveal .vn-word { opacity: 1; }
+  [data-vn-landing] [data-home-carousel] [data-carousel-slot] > :is(.xm9spr, .bW3_8B) { transition: none; }
 }
