@@ -31,7 +31,7 @@
   const lead = hero.querySelector(".hero-deal,.signup-copy p,.waUMCY + p") ||
     (title?.nextElementSibling?.matches("p,h2") ? title.nextElementSibling : null);
   const action = hero.querySelector(".vn-cta,.KIzqOq,.signup-continue,.atPdGn a");
-  const heroImage = Array.from(hero.querySelectorAll("picture img, .signup-photo")).find((image) => {
+  const heroImage = Array.from(hero.querySelectorAll("picture img, .signup-photo, .vn-hero-media img")).find((image) => {
     const box = image.getBoundingClientRect();
     return box.width > 290 && box.height > 210 && box.bottom > 0 && box.top < innerHeight;
   });

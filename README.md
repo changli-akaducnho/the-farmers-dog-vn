@@ -1,5 +1,7 @@
 # The Farmer’s Dog · Tiếng Việt
 
-Mở `dist/vi/index.html` để xem 12 trang tiếng Việt. Nội dung về sản phẩm, giá, giao hàng và điều kiện sử dụng mô tả dịch vụ của The Farmer’s Dog ở Hoa Kỳ.
+Mở `dist/vi/index.html` để xem 12 trang tiếng Việt.
 
-Các nút đăng ký gói, đăng nhập, theo dõi đơn và nhận bản tin mở website của hãng. Trang tiếng Việt giữ bố cục, tài nguyên hình ảnh, video và các tương tác trên trang. Nội dung giá và khu vực giao hàng đối chiếu với [FAQ của The Farmer’s Dog](https://www.thefarmersdog.com/faq).
+Ảnh bao bì, tên Fresh Meal và Fresh Topper, thùng giao hàng, túi giữ lạnh và thẻ hướng dẫn lấy từ [Bảng duyệt ảnh bao bì của nhóm](https://www.canva.com/design/DAHcMsMzVW8/PakMdZ3phVvx1vTjSXkJng/edit). Ảnh xuất từ Canva được lưu dưới `dist/vi/assets/bao-bi/`.
+
+Mục thực đơn giới thiệu sản phẩm và cách chuẩn bị. Tài khoản khách hàng, bản tin và cổng thú y liên kết đến website của thương hiệu tại Hoa Kỳ.

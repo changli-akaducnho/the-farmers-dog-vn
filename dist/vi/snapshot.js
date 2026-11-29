@@ -90,14 +90,11 @@ const reviews = [
   "Trong tất cả những chú chó chúng tôi từng nuôi, Chooch kén ăn nhất. Cậu bé còn chê cả bít tết. Ban đầu chúng tôi khá nghi ngờ, nhưng cậu bé rất thích The Farmer’s Dog. Cứ đến giờ ăn tối là cậu bé hào hứng hẳn lên."
 ];
 
-const treats = [
-  ["Bò & khoai lang", "Bánh quy giòn", "biscuits-beef-sweet-potato"],
-  ["Sữa dê & việt quất", "Bánh quy giòn", "biscuits-goat-milk-blueberries"],
-  ["Bơ đậu phộng & bí đỏ", "Bánh quy giòn", "biscuits-peanut-butter-pumpkin"],
-  ["Bò & táo", "Que thưởng", "snap-sticks-beef-5oz"],
-  ["Gà & táo", "Que thưởng", "snap-sticks-chicken-5oz"],
-  ["Gà tây & lê", "Que thưởng", "snap-sticks-turkey-5oz"],
-  ["Heo & lê", "Que thưởng", "snap-sticks-pork-5oz"]
+const packaging = [
+  ["Cả bộ khi mở thùng", "ca-bo"],
+  ["Thùng giao hàng", "thung-giao-hang"],
+  ["Túi giữ lạnh", "tui-giu-lanh"],
+  ["Thẻ hướng dẫn", "the-huong-dan"],
 ];
 
 function carousel(section, onChange) {
@@ -175,16 +172,16 @@ carousel(reviewSection, (index, slide) => {
   reviewByline.textContent = "Chủ của " + slide.querySelector("img").alt;
 });
 
-const treatsSection = document.querySelector(".e3rHmv");
-const treatsCaption = treatsSection.closest(".dCeq6m").nextElementSibling;
-const treatsLink = treatsCaption.querySelector("a");
-const productLink = treatsSection.querySelector(".Ouq1HF");
-carousel(treatsSection, (index, slide) => {
-  const [flavor, category, slug] = treats[index];
-  const url = "treats/index.html#chi-tiet-" + slug;
-  const label = "Xem chi tiết " + flavor.toLowerCase();
-  treatsCaption.querySelector("p").replaceChildren(flavor, document.createElement("br"), category);
-  for (const link of [treatsLink, productLink]) {
+const packagingSection = document.querySelector(".vn-packaging-carousel .e3rHmv");
+const packagingCaption = packagingSection.closest(".dCeq6m").nextElementSibling;
+const packagingLink = packagingCaption.querySelector("a");
+const productLink = packagingSection.querySelector(".Ouq1HF");
+carousel(packagingSection, (index, slide) => {
+  const [name, slug] = packaging[index];
+  const url = "treats/index.html#" + slug;
+  const label = "Xem " + name.toLowerCase();
+  packagingCaption.querySelector("p").textContent = name;
+  for (const link of [packagingLink, productLink]) {
     link.href = url;
     link.setAttribute("aria-label", label);
   }
