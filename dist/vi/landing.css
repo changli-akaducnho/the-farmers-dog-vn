@@ -198,11 +198,7 @@
   outline-offset: 4px;
 }
 
-.vn-hero .vn-hero-note { margin-block: 12px 24px; }
-.vn-proof { padding-block-start: 16px; border-top: 1px solid var(--vn-line); }
-.vn-proof-logos { display: flex; gap: 16px; align-items: center; margin-block-start: 8px; }
-.vn-proof-logos img { display: block; width: auto; max-width: 28%; height: 32px; object-fit: contain; }
-.vn-proof-logos img:is(:first-child, :last-child) { height: 16px; }
+.vn-hero .vn-hero-note { margin-block-start: 12px; }
 
 .vn-hero-media { display: block; }
 .vn-hero-media img {
@@ -363,9 +359,7 @@
   [data-vn-landing] .heading-2 { font-size: 30px; line-height: 36px; }
   .vn-hero .vn-kicker { margin-block-end: 8px; }
   .vn-hero .vn-hero-lead { margin-block: 16px; }
-  .vn-hero .vn-hero-note { margin-block: 8px 16px; }
-  .vn-proof { padding-block-start: 8px; }
-  .vn-proof-logos { margin-block-start: 4px; }
+  .vn-hero .vn-hero-note { margin-block-start: 8px; }
   .vn-guide, .vn-landing-faq, .vn-tagline, .vn-final { padding-block: 48px; }
   [data-vn-landing] .Fqk7Zx > .XEk0aQ { margin-inline: -16px; padding-inline: 16px; }
 }
