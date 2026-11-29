@@ -123,10 +123,44 @@
   initializeBowl();
   initializeVideoPreviews();
 
-  document.querySelectorAll(".egi_kQ a").forEach((link, index) => {
-    link.dataset.vnMenuLink = "";
-    link.style.setProperty("--vn-menu-delay", Math.min(index * 60, 200) + "ms");
-  });
+  function initializeHeroGallery() {
+    const gallery = document.querySelector("[data-hero-gallery]");
+    const picker = gallery.querySelector(".vn-hero-picker");
+    const buttons = [...picker.querySelectorAll("button")];
+    const views = [...gallery.querySelectorAll("[data-hero-view]")];
+    const link = gallery.querySelector("[data-hero-product]");
+    const linkLabel = link.querySelector("span");
+    let requestedView;
+
+    picker.hidden = false;
+    picker.addEventListener("click", async (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+
+      const view = views.find((image) => image.dataset.heroView === button.dataset.heroPick);
+      requestedView = view;
+      if (!view.complete || !view.naturalWidth) {
+        try {
+          await view.decode();
+        } catch {
+          return;
+        }
+      }
+      if (view !== requestedView) return;
+
+      for (const image of views) {
+        image.toggleAttribute("data-active", image === view);
+        image.setAttribute("aria-hidden", String(image !== view));
+      }
+      for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+      link.href = button.dataset.href;
+      linkLabel.textContent = button.dataset.heroPick === "box"
+        ? "Xem bộ giao hàng"
+        : "Xem " + button.textContent.trim();
+    });
+  }
+
+  initializeHeroGallery();
 
   if (!("IntersectionObserver" in window) || reducedMotion.matches) return;
 

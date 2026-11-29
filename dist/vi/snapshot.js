@@ -5,79 +5,89 @@ document.querySelectorAll("svg.oD66RM:not([viewBox])").forEach((outline) => {
   outline.setAttribute("preserveAspectRatio", "none");
 });
 
-const header = document.querySelector("[data-sitenav-bar]");
-const food = header.querySelector("a[aria-controls]");
-const menu = header.querySelector("button[aria-controls]");
-const desktopPanel = document.getElementById(food.getAttribute("aria-controls"));
-const mobilePanel = document.getElementById(menu.getAttribute("aria-controls"));
-const desktop = matchMedia("(min-width: 1040px)");
-let closeTimer;
-
-function setNav(trigger, panel, className, open) {
-  trigger.setAttribute("aria-expanded", String(open));
-  panel.setAttribute("aria-hidden", String(!open));
-  panel.classList.toggle(className, open);
-  header.dataset.panelOpen = String(
-    food.getAttribute("aria-expanded") === "true" || menu.getAttribute("aria-expanded") === "true"
-  );
-}
+const header = document.querySelector("[data-home-header]");
+const foodGroup = header.querySelector(".vn-menu-food");
+const foodToggle = header.querySelector(".vn-food-toggle");
+const mobileToggle = header.querySelector(".vn-mobile-toggle");
+const mainMenu = header.querySelector(".vn-home-menu");
+const desktop = matchMedia("(min-width: 1100px)");
+let foodPinned = false;
 
 function setFood(open) {
-  clearTimeout(closeTimer);
-  setNav(food, desktopPanel, "nxVb9N", open);
+  foodToggle.setAttribute("aria-expanded", String(open));
+  header.toggleAttribute("data-food-open", open);
+  if (!open) foodPinned = false;
 }
 
-function setMenu(open) {
-  setNav(menu, mobilePanel, "_W2ttf", open);
+function setMobile(open) {
+  mobileToggle.setAttribute("aria-expanded", String(open));
+  mobileToggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  header.toggleAttribute("data-mobile-open", open);
 }
 
 function updateHeader() {
-  header.dataset.sitenavScrolled = String(window.scrollY > 5);
+  header.toggleAttribute("data-scrolled", window.scrollY > 8);
 }
 
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 desktop.addEventListener("change", () => {
+  const wasInMenu = mainMenu.contains(document.activeElement);
+  const wasOnToggle = document.activeElement === mobileToggle;
   setFood(false);
-  setMenu(false);
+  setMobile(false);
+  if (!desktop.matches && wasInMenu) mobileToggle.focus();
+  if (desktop.matches && wasOnToggle) foodToggle.focus();
 });
-for (const element of [food, desktopPanel]) {
-  element.addEventListener("pointerenter", () => {
-    if (desktop.matches) setFood(true);
-  });
-  element.addEventListener("pointerleave", () => {
-    closeTimer = setTimeout(() => {
-      if (!desktopPanel.contains(document.activeElement)) setFood(false);
-    }, 140);
-  });
-}
-food.addEventListener("keydown", (event) => {
-  if (event.key !== "ArrowDown" && event.key !== " ") return;
+
+foodGroup.addEventListener("pointerenter", (event) => {
+  if (desktop.matches && event.pointerType === "mouse") setFood(true);
+});
+foodGroup.addEventListener("pointerleave", () => {
+  if (!foodPinned && !foodGroup.contains(document.activeElement)) setFood(false);
+});
+foodGroup.addEventListener("focusout", (event) => {
+  if (!foodGroup.contains(event.relatedTarget)) setFood(false);
+});
+foodToggle.addEventListener("click", (event) => {
+  const expanded = foodToggle.getAttribute("aria-expanded") === "true";
+  const close = expanded && (foodPinned || event.detail === 0);
+  setFood(!close);
+  foodPinned = !close;
+});
+foodToggle.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowDown") return;
   event.preventDefault();
   setFood(true);
-  desktopPanel.querySelector("a").focus();
+  foodGroup.querySelector("a").focus();
 });
-menu.addEventListener("click", () => {
-  const open = menu.getAttribute("aria-expanded") !== "true";
-  setMenu(open);
-  if (open && menu.matches(":focus-visible")) mobilePanel.querySelector("a").focus();
+
+mainMenu.querySelectorAll("a").forEach((link, index) => {
+  link.style.setProperty("--vn-menu-delay", Math.min(index * 60, 360) + "ms");
+});
+mobileToggle.addEventListener("click", () => {
+  const open = !header.hasAttribute("data-mobile-open");
+  setMobile(open);
+  if (open) mainMenu.querySelector("a").focus();
+});
+header.addEventListener("focusout", (event) => {
+  if (!header.contains(event.relatedTarget)) setMobile(false);
 });
 document.addEventListener("pointerdown", (event) => {
-  if (!header.contains(event.target)) {
-    setFood(false);
-    setMenu(false);
-  }
+  if (!foodGroup.contains(event.target)) setFood(false);
+  if (!header.contains(event.target)) setMobile(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  if (food.getAttribute("aria-expanded") === "true") {
+  if (header.hasAttribute("data-food-open")) {
     setFood(false);
-    food.focus();
-  } else if (menu.getAttribute("aria-expanded") === "true") {
-    setMenu(false);
-    menu.focus();
+    foodToggle.focus();
+  } else if (header.hasAttribute("data-mobile-open")) {
+    setMobile(false);
+    mobileToggle.focus();
   }
 });
+
 
 const reviews = [
   null,
