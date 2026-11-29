@@ -30,8 +30,7 @@
 .vn-product-card a:focus-visible { outline: 2px solid #295b45; outline-offset: -4px; }
 
 .vn-product-card img,
-.vn-product-feature > img,
-.vn-packaging-detail img { display: block; width: 100%; height: auto; }
+.vn-product-feature > img { display: block; width: 100%; height: auto; }
 
 .vn-product-card img {
   aspect-ratio: 1.65;
@@ -39,50 +38,14 @@
   background: #eee8dc;
 }
 
-.vn-product-feature > img,
-.vn-packaging-detail img { border-radius: 8px; }
-.vn-packaging-detail { margin: 0; }
-.vn-packaging-detail figcaption { margin-block-start: 16px; }
+.vn-product-feature > img { border-radius: 8px; }
 .vn-product-card-copy { padding: 24px; }
 .vn-product-card-copy h3 { margin: 0; font-size: 24px; }
 .vn-product-card-copy p { margin: 4px 0 12px; }
 .vn-product-card-copy span { text-decoration: underline; text-underline-offset: 4px; }
 
-.vn-packaging-carousel .e3rHmv { position: relative; }
-.vn-packaging-carousel .EPfekZ { position: relative; }
-.vn-packaging-carousel .e3rHmv .Ouq1HF { inset: 0; width: 100%; height: 100%; }
-.vn-packaging-controls {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.vn-packaging-carousel .vn-packaging-controls button {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  color: #173a32;
-  background: #fffdf8;
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-  pointer-events: auto;
-  transform: translateY(-50%);
-}
-
-.vn-packaging-controls button:first-child { left: max(12px, calc(50% - 340px)); }
-.vn-packaging-controls button:last-child { right: max(12px, calc(50% - 340px)); }
-.vn-packaging-controls button:hover { background: #e4eee5; }
-.vn-packaging-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.vn-packaging-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
 @media (max-width: 639px) {
   .vn-product-grid, .vn-product-feature { grid-template-columns: 1fr; }
   .vn-catalog { padding-block: 40px; }
   .vn-product-card-copy { padding: 16px; }
-  .vn-packaging-carousel { padding-block: 40px; }
 }

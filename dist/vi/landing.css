@@ -483,35 +483,6 @@
   transform: scale(1);
 }
 
-.vn-packaging-carousel #packaging-carousel-heading {
-  width: min(56rem, calc(100% - 32px));
-  margin-inline: auto;
-  text-wrap: balance;
-}
-
-.vn-packaging-carousel {
-  padding-block: 72px;
-  background: var(--vn-ink);
-  color: #fff;
-  text-align: center;
-}
-
-.vn-packaging-carousel #packaging-carousel-heading { margin-block: 0 32px; color: inherit; }
-.vn-packaging-carousel .e3rHmv {
-  height: clamp(170px, 34vw, 400px);
-  --tfd-carousel-depth-basis: min(56vw, 590px);
-  --tfd-carousel-depth-basis-md: min(56vw, 590px);
-}
-.vn-packaging-carousel .e3rHmv .ByEFBG {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  object-fit: contain;
-}
-.vn-packaging-carousel .MoQZP9 p { color: #fff; }
-.vn-packaging-carousel .MoQZP9 > a { margin-top: 12px; }
-
 @media (prefers-reduced-motion: no-preference) {
   [data-vn-landing] [data-fader-item],
   [data-vn-landing] [data-testid="video-fader"] video { transition: opacity 440ms var(--vn-ease); }

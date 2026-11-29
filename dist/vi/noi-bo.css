@@ -100,3 +100,12 @@
   .vn-local-grid { grid-template-columns: 1fr; }
   .vn-local-card { padding: 16px; }
 }
+
+#the-huong-dan summary { cursor: pointer; }
+#the-huong-dan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block-start: 12px;
+  border-radius: 8px;
+}
