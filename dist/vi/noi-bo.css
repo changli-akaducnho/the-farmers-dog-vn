@@ -93,11 +93,6 @@
 .vn-local-button:not(:disabled) { cursor: pointer; }
 .vn-local-button:not(:disabled):hover { background: #194533; color: white; }
 .vn-local-button:not(:disabled):active { transform: scale(.98); }
-.vn-local-button-secondary { background: transparent; color: var(--vn-local-green); }
-.vn-local-button:disabled { opacity: .6; }
-.vn-local-receipt { margin: 16px 0; }
-.vn-local-receipt div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; border-top: 1px solid var(--vn-local-line); }
-.vn-local-receipt dd { margin: 0; font-weight: 700; }
 
 @media (max-width: 639px) {
   .vn-local-shell { width: calc(100% - 32px); }

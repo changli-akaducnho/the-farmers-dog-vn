@@ -1,6 +1,14 @@
 [role="region"][hidden] { display:none !important; }
 [data-vi-page="our-food"] #nguyen-lieu { scroll-margin-top: 144px; }
 
+@media (min-width: 1024px) {
+  [data-vi-page="about-us"] .LyTHho { display: block; }
+  [data-vi-page="about-us"] .LyTHho > :is(h2, p, figure, .rZzewj, .nv4xGF) {
+    max-width: 42rem;
+    margin: 24px auto;
+  }
+}
+
 .vi-promo {
   display:flex;
   flex-wrap:wrap;
