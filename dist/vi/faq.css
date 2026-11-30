@@ -1,0 +1,35 @@
+[data-vi-page="faq"] :is(#noi-dung, #food, #our-recipes, #creating-your-plan, #shipping, #subscription, #the-huong-dan) {
+  scroll-margin-block-start: 96px;
+}
+
+[data-vi-page="faq"] .vn-source-note {
+  margin: 0 0 24px;
+  max-width: 60ch;
+  color: #43554b;
+  font: 400 16px/24px neue-haas-grotesk-text, system-ui, sans-serif;
+}
+
+[data-vi-page="faq"] .HoOG3A h1 {
+  font-size: clamp(36px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.vn-faq-guide {
+  margin-block: 8px;
+  padding: 8px 0 12px;
+  border-block-end: 1px solid #cad9ce;
+}
+
+.vn-faq-guide summary {
+  min-height: 44px;
+  display: list-item;
+  align-content: center;
+  color: #173a32;
+  cursor: pointer;
+  font: 600 16px/24px neue-haas-grotesk-text, system-ui, sans-serif;
+}
+
+.vn-faq-guide a { display: block; }
+.vn-faq-guide img { max-width: 100%; }

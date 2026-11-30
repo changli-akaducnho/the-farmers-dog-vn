@@ -130,6 +130,15 @@ document.querySelectorAll("button[aria-expanded][aria-controls]").forEach((butto
   });
 });
 
+const linkedDetails = document.querySelector("details[data-expand-on-link]");
+if (linkedDetails) {
+  const revealLinkedDetails = () => {
+    if (location.hash === "#" + linkedDetails.id) linkedDetails.open = true;
+  };
+  window.addEventListener("hashchange", revealLinkedDetails);
+  revealLinkedDetails();
+}
+
 function initializeCarousel(section) {
   const slides = Array.from(section.querySelectorAll("li[aria-roledescription]"));
   if (slides.length < 2) return;

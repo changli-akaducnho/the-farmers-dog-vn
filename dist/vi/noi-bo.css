@@ -109,3 +109,18 @@
   margin-block-start: 12px;
   border-radius: 8px;
 }
+
+#hoi-dap-thu-y details + details { margin-block-start: 8px; }
+#hoi-dap-thu-y summary { cursor: pointer; font-weight: 600; }
+#hoi-dap-thu-y details p { margin-block-start: 8px; }
+[data-vi-page="vets"] nav [role="list"] [role="listitem"] a._title_p4qeu_1 {
+  width: auto;
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  [data-vi-page="vets"] main h1 {
+    font-size: clamp(28px, 9.2vw, 36px);
+    line-height: 1.1;
+  }
+}
